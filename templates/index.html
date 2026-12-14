@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grades</title>
+</head>
+<body>
+    <h1>Student Grades</h1>
+    <p>Average Grade: {{ average_grade }}</p>
+    {% if highest_grade_student %}
+        <p>Highest Grade: {{ highest_grade_student["name"] }} with a grade of {{ highest_grade_student["grade"] }}</p>
+    {% endif %}
+    <p>Registered Students: {{ registered_students }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student["id"] }}</td>
+                    <td>{{ student["name"] }}</td>
+                    <td>{{ student["grade"] }}</td>
+                    <td><form method="post" action="{{ url_for('delete_student', student_id=student["id"]) }}" class="delete-form" style="display: inline;">>
+                        <button type="submit">Delete</button>
+                    </form></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

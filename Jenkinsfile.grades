@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Grades tests') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE:/app:ro" \
+                      -w /app \
+                      python:3.12-slim \
+                      sh -c '
+                        pip install --no-cache-dir pytest &&
+                        PYTHONPYCACHEPREFIX=/tmp/pycache python -m py_compile grades.py test_grades.py &&
+                        python -m pytest -v -p no:cacheprovider test_grades.py
+                      '
+                '''
+            }
+        }
+    }
+}
